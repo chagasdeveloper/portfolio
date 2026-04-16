@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Francisco das Chagas | Dev Java Full Stack</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --dark: #0f172a;
+            --slate: #64748b;
+            --light: #f8fafc;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        header {
+            background-color: var(--dark);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+
+        .location {
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .subtitle {
+            font-family: 'Fira Code', monospace;
+            color: var(--slate);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+            font-size: 0.9rem;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-outline {
+            border: 1px solid white;
+            color: white;
+        }
+
+        .btn-project {
+            background: var(--dark);
+            color: white;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+        }
+
+        section {
+            padding: 60px 0;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary);
+            padding-left: 15px;
+            color: var(--dark);
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        /* Grid de Projetos */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .project-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid #e2e8f0;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .project-card h3 {
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            font-size: 0.95rem;
+            color: var(--slate);
+            margin-bottom: 15px;
+        }
+
+        .skill-group h3 {
+            font-size: 1.1rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: #e2e8f0;
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin: 0 5px 8px 0;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .timeline-item {
+            border-left: 2px solid #e2e8f0;
+            padding-left: 20px;
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+
+        .date {
+            font-size: 0.85rem;
+            color: var(--slate);
+            font-weight: 600;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px;
+            color: var(--slate);
+            font-size: 0.9rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+        }
+
+        button {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            background: rgba(37, 99, 235, 1);
+            ;
+            color: white;
+            border-radius: 5px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 300px;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 15px;
+        }
+
+        .actions button {
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <span class="location">📍 Morada Nova - Ceará</span>
+            <h1>Francisco das Chagas</h1>
+            <p class="subtitle">Desenvolvedor Java Full-Stack</p>
+            <!--
+            <div class="contact-grid">
+                <a href="https://github.com/chagasdeveloper" target="_blank" class="btn btn-outline">GitHub</a>
+                <a href="https://linkedin.com/in/chagasjava" target="_blank" class="btn btn-outline">LinkedIn</a>
+                <a href="https://mail.google.com/viewform?tf=1&view=cm&fs=1&to=chagas.developer.java@gmail.com" target="_blank" class="btn btn-primary">E-mail</a>
+                <a href="https://wa.me/5585996761869" target="_blank" class="btn btn-primary">WhatsApp</a>
+            </div>
+			-->
+            <div class="contact-grid">
+                <a href="https://github.com/chagasdeveloper" target="_blank" class="btn btn-primary">GitHub</a>
+                <a href="https://linkedin.com/in/chagasjava" target="_blank" class="btn btn-primary">LinkedIn</a>
+                <button onclick="abrirModal()" class="btn btn-primary">E-mail</button>
+                <a href="https://wa.me/5585996761869" target="_blank" class="btn btn-primary">WhatsApp</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <section>
+            <h2>Resumo Profissional</h2>
+            <div class="card">
+                <p>Desenvolvedor Java com <strong>3 anos de experiência</strong> em projetos independentes,
+                    especializado na criação de sistemas web e desktop de ponta a ponta. Possuo domínio sólido do
+                    ecossistema <strong>Spring (Boot, Security, Data)</strong> e experiência com <strong>Java
+                        EE</strong>. No front-end, atuo com <strong>Angular</strong> para entregar interfaces modernas e
+                    responsivas.</p>
+            </div>
+        </section>
+
+        <section id="projetos">
+            <h2>Projetos em Destaque</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div>
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">Angular</span>
+                        <h3>Sistema ERP Web</h3>
+                        <p>Gestão completa de estoque e vendas com autenticação JWT e banco de dados PostgreSQL.</p>
+                    </div>
+                    <a href="#" class="btn btn-project">Ver Repositório</a>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <span class="skill-tag">JavaFX</span>
+                        <span class="skill-tag">MySQL</span>
+                        <h3>Automação Comercial Desktop</h3>
+                        <p>Software para controle de PDV e emissão de relatórios com interface JavaFX.</p>
+                    </div>
+                    <a href="#" class="btn btn-project">Ver Repositório</a>
+                </div>
+
+                <div class="project-card">
+                    <div>
+                        <span class="skill-tag">Spring Security</span>
+                        <span class="skill-tag">Thymeleaf</span>
+                        <h3>API de Agendamentos</h3>
+                        <p>Sistema de agendamento de serviços com controle de acesso por níveis de usuário.</p>
+                    </div>
+                    <a href="#" class="btn btn-project">Ver Repositório</a>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Competências Técnicas</h2>
+            <div class="card">
+                <div class="skill-group">
+                    <h3>Back-End</h3>
+                    <span class="skill-tag">Java EE/SE</span> <span class="skill-tag">Spring Boot</span> <span
+                        class="skill-tag">Spring Security</span> <span class="skill-tag">Spring Data</span>
+                </div>
+                <div class="skill-group" style="margin-top:20px">
+                    <h3>Front-End</h3>
+                    <span class="skill-tag">Angular</span> <span class="skill-tag">TypeScript</span> <span
+                        class="skill-tag">HTML/CSS</span> <span class="skill-tag">Bootstrap</span> <span
+                        class="skill-tag">Thymeleaf</span>
+                </div>
+                <div class="skill-group" style="margin-top:20px">
+                    <h3>Bancos de Dados</h3>
+                    <span class="skill-tag">PostgreSQL</span> <span class="skill-tag">MySQL</span> <span
+                        class="skill-tag">MongoDB</span> <span class="skill-tag">Redis</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Trajetória</h2>
+            <div class="card">
+                <div class="timeline-item">
+                    <span class="date">Nov/2022 – Atual</span>
+                    <h3>Freelancer Full-Stack</h3>
+                    <p>Desenvolvimento de soluções customizadas utilizando Java e ecossistema Spring.</p>
+                </div>
+                <div class="timeline-item">
+                    <span class="date">Em andamento</span>
+                    <h3>Bacharelado em Engenharia de Software</h3>
+                    <p>Foco em arquitetura e qualidade de software.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Francisco das Chagas &copy; 2026</p>
+    </footer>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h2>Entre em contato</h2>
+
+            <p id="email">chagas.developer.java@gmail.com</p>
+
+            <div class="actions">
+                <button onclick="abrirEmail()">Abrir email</button>
+                <button onclick="copiarEmail()">Copiar</button>
+            </div>
+
+            <br>
+            <button onclick="fecharModal()">Fechar</button>
+        </div>
+    </div>
+
+</body>
+<script>
+    const email = "chagas.developer.java@gmail.com";
+
+    function abrirModal() {
+        document.getElementById("modal").style.display = "flex";
+    }
+
+    function fecharModal() {
+        document.getElementById("modal").style.display = "none";
+    }
+
+    function abrirEmail() {
+        window.location.href = `mailto:${email}?subject=Contato pelo portfólio`;
+    }
+
+    function copiarEmail() {
+        navigator.clipboard.writeText(email);
+
+        const msg = document.createElement("div");
+        msg.innerText = "Email copiado!";
+        msg.style.position = "fixed";
+        msg.style.bottom = "20px";
+        msg.style.right = "20px";
+        msg.style.background = "#333";
+        msg.style.color = "#fff";
+        msg.style.padding = "10px 15px";
+        msg.style.borderRadius = "5px";
+
+        document.body.appendChild(msg);
+
+        setTimeout(() => {
+            msg.remove();
+        }, 2000);
+    }
+</script>
+
+</html>
